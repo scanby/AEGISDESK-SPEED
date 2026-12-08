@@ -71,7 +71,7 @@ enum CliError {
 #[derive(Parser)]
 #[command(
     name = "aegis",
-    version = "0.1.0",
+    version = "0.2.0",
     about = "AegisDesk Fase 1 — fundamento seguro"
 )]
 struct Cli {

@@ -22,15 +22,18 @@ members = [
     "crates/aegis-cloud",
     "crates/aegis-community",
     "crates/aegis-support",
+    "crates/aegis-theme",
+    "crates/aegis-link",
+    "crates/aegis-update",
     "crates/aegis-cli",
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "AGPL-3.0-only"
 authors = ["AegisDesk contributors"]
-repository = "https://github.com/example/aegisdesk"
+repository = "https://github.com/scanby/AEGISDESK-SPEED"
 rust-version = "1.75"
 
 [workspace.dependencies]
@@ -63,8 +66,11 @@ aegis-compliance = { path = "crates/aegis-compliance" }
 aegis-cloud = { path = "crates/aegis-cloud" }
 aegis-community = { path = "crates/aegis-community" }
 aegis-support = { path = "crates/aegis-support" }
-chrono = { version = "0.4", features = ["serde"] }
+aegis-theme = { path = "crates/aegis-theme" }
+aegis-link = { path = "crates/aegis-link" }
+aegis-update = { path = "crates/aegis-update" }
 serde = { version = "1", features = ["derive"] }
+chrono = { version = "0.4", features = ["serde"] }
 serde_json = "1"
 sysinfo = "0.35"
 eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts"] }

@@ -34,9 +34,9 @@ mod windows_input {
     extern "system" {
         fn mouse_event(flags: u32, dx: u32, dy: u32, data: u32, extra: usize);
         fn keybd_event(vk: u8, scan: u8, flags: u32, extra: usize);
+        fn SetCursorPos(x: i32, y: i32) -> i32;
     }
 
-    const MOUSEEVENTF_MOVE: u32 = 0x0001;
     const MOUSEEVENTF_LEFTDOWN: u32 = 0x0002;
     const MOUSEEVENTF_LEFTUP: u32 = 0x0004;
     const KEYEVENTF_KEYUP: u32 = 0x0002;
@@ -52,7 +52,10 @@ mod windows_input {
             unsafe {
                 match event.kind {
                     MOUSE_MOVE => {
-                        mouse_event(MOUSEEVENTF_MOVE, event.x as u32, event.y as u32, 0, 0)
+                        // Coordenadas absolutas en píxeles: el técnico envía la
+                        // posición sobre la imagen remota y el equipo atendido
+                        // coloca el cursor en ese punto (misma resolución).
+                        let _ = SetCursorPos(event.x as i32, event.y as i32);
                     }
                     MOUSE_DOWN => mouse_event(MOUSEEVENTF_LEFTDOWN, 0, 0, 0, 0),
                     MOUSE_UP => mouse_event(MOUSEEVENTF_LEFTUP, 0, 0, 0, 0),

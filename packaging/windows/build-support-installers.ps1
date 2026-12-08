@@ -1,14 +1,23 @@
-param([string]$Version = '0.1.0')
+param([string]$Version = '0.2.0')
 
 $ErrorActionPreference = 'Stop'
-$root = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path))
+$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+$root = Split-Path -Parent (Split-Path -Parent $here)
 $release = Join-Path $root 'target\release'
 $artifacts = Join-Path $root 'artifacts'
 New-Item -ItemType Directory -Force -Path $artifacts | Out-Null
 
 $packages = @(
-    @{ Name = "AegisDesk-Client-v$Version-windows-x86_64"; Script = 'install-client.ps1' },
-    @{ Name = "AegisDesk-Server-v$Version-windows-x86_64"; Script = 'install-server.ps1' }
+    @{
+        Name = "AegisDesk-Client-v$Version-windows-x86_64"
+        Script = 'install-client.ps1'
+        Uninstall = 'uninstall-client.ps1'
+    },
+    @{
+        Name = "AegisDesk-Server-v$Version-windows-x86_64"
+        Script = 'install-server.ps1'
+        Uninstall = 'uninstall-server.ps1'
+    }
 )
 
 $sums = @()
@@ -19,10 +28,11 @@ foreach ($package in $packages) {
 
     Copy-Item (Join-Path $release 'aegis.exe') $staging -Force
     Copy-Item (Join-Path $release 'aegis-ui.exe') $staging -Force
-    Copy-Item (Join-Path $root $package.Script -ErrorAction SilentlyContinue) $staging -Force -ErrorAction SilentlyContinue
-    Copy-Item (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) $package.Script) $staging -Force
-    Copy-Item (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'README.md') (Join-Path $staging 'INSTALL.md') -Force
+    Copy-Item (Join-Path $here $package.Script) $staging -Force
+    Copy-Item (Join-Path $here $package.Uninstall) $staging -Force
+    Copy-Item (Join-Path $here 'README.md') (Join-Path $staging 'INSTALL.md') -Force
     Copy-Item (Join-Path $root 'PRODUCTO_SOPORTE.md') $staging -Force -ErrorAction SilentlyContinue
+    Copy-Item (Join-Path $root 'WINDOWS_COMPAT.md') $staging -Force -ErrorAction SilentlyContinue
 
     $zip = Join-Path $artifacts "$($package.Name).zip"
     if (Test-Path $zip) { Remove-Item $zip -Force }

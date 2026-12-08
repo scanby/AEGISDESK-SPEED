@@ -53,8 +53,11 @@ El "servidor" es un programa que corre en el PC del técnico o en un equipo de l
 - ✅ Agenda de contactos, accesos directos, historial de conexiones y bitácora (`aegis-support`).
 - ✅ Monitores de hardware y procesos (`sysinfo`): CPU, RAM, discos, lista de procesos y terminación por PID.
 - ✅ Transferencia de archivos en ambas direcciones (chunking y reensamblado).
-- ✅ Dos instaladores: `AegisDesk-Client-v0.1.0-windows-x86_64.zip` y `AegisDesk-Server-v0.1.0-windows-x86_64.zip`.
-- ⏳ Integración final: que la UI de escritorio envíe la captura de pantalla por la sesión E2E al servidor y reciba el input.
+- ✅ **Interfaces gráficas amarillas** para Cliente y Servidor (`aegis-ui` + `aegis-theme`).
+- ✅ Enlace cifrado con dos modos: 1 a 1 con autorización y servidor con aviso al cliente (`aegis-link`).
+- ✅ Actualización silenciosa desde GitHub Releases (`aegis-update`).
+- ✅ Dos instaladores nativos: `AegisDesk-Client-v0.2.0-windows-x86_64.zip` y `AegisDesk-Server-v0.2.0-windows-x86_64.zip`.
+- ⏳ Captura de pantalla continua del escritorio: el backend GDI existe y la sesión transporta fotogramas; queda afinar el envío periódico y la inyección de teclado/ratón en el equipo anfitrión.
 
 ## 5. Notas
 
