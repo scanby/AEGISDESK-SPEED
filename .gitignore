@@ -3,4 +3,6 @@
 /fuzz/artifacts/
 /fuzz/corpus/
 /dev-cert/
+/artifacts/
+/packaging/staging/
 *.log
