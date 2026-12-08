@@ -6,7 +6,7 @@ use std::{
     fs,
     io::{self, Read, Write},
     net::{SocketAddr, TcpListener, TcpStream},
-    path::PathBuf,
+    path::{Path, PathBuf},
     sync::{Arc, Mutex},
     thread,
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
@@ -137,6 +137,59 @@ enum Command {
     CloudDemo,
     /// Demo del catálogo de recursos de comunidad (Fase 5).
     CommunityDemo,
+    /// Modo servidor: atiende varios clientes y sirve el cliente web.
+    SupportServer {
+        #[arg(long, default_value = "0.0.0.0:7070")]
+        listen: String,
+        #[arg(long, default_value = "127.0.0.1:8080")]
+        web: String,
+        #[arg(long)]
+        cert: Option<PathBuf>,
+        #[arg(long)]
+        key: Option<PathBuf>,
+    },
+    /// Muestra el centro de soporte: contactos, monitores y transferencia.
+    SupportDemo {
+        #[arg(long, default_value = "support-desk.json")]
+        desk: PathBuf,
+    },
+    /// Añade un equipo a la agenda de soporte.
+    ContactAdd {
+        #[arg(long, default_value = "support-desk.json")]
+        desk: PathBuf,
+        #[arg(long)]
+        id: String,
+        #[arg(long)]
+        name: String,
+    },
+    /// Lista los equipos guardados y sus accesos directos.
+    Contacts {
+        #[arg(long, default_value = "support-desk.json")]
+        desk: PathBuf,
+    },
+    /// Guarda una nota en la bitácora de un equipo.
+    ContactNote {
+        #[arg(long, default_value = "support-desk.json")]
+        desk: PathBuf,
+        #[arg(long)]
+        id: String,
+        #[arg(long)]
+        text: String,
+    },
+    ///monitorea hardware y procesos del equipo.
+    Monitor,
+    /// Termina un proceso por PID.
+    KillProcess {
+        #[arg(long)]
+        pid: u32,
+    },
+    ///_transferencia de archivos en dos direcciones (demo local).
+    Transfer {
+        #[arg(long)]
+        input: PathBuf,
+        #[arg(long)]
+        output: PathBuf,
+    },
     /// Servidor de señalización y cliente invitado WebRTC (sin instalación).
     WebServe {
         #[arg(long, default_value = "127.0.0.1:8080")]
@@ -1025,6 +1078,153 @@ fn cmd_community_demo() -> Result<(), CliError> {
     Ok(())
 }
 
+fn load_desk(path: &Path) -> Result<aegis_support::SupportDesk, CliError> {
+    aegis_support::SupportDesk::load(path).map_err(|e| CliError::Other(e.to_string()))
+}
+
+fn save_desk(desk: &aegis_support::SupportDesk, path: &Path) -> Result<(), CliError> {
+    desk.save(path).map_err(|e| CliError::Other(e.to_string()))
+}
+
+fn cmd_support_demo(desk_path: PathBuf) -> Result<(), CliError> {
+    use aegis_support::{system, Device};
+
+    let mut desk = load_desk(&desk_path)?;
+    if desk.find("demo-pc").is_err() {
+        desk.add(Device::new("demo-pc", "PC de prueba"))
+            .map_err(|e| CliError::Other(e.to_string()))?;
+        desk.set_shortcut("demo-pc", true)
+            .map_err(|e| CliError::Other(e.to_string()))?;
+        desk.record_connection("demo-pc", "2026-12-08T10:00:00Z", 600, "Ana", "resuelto")
+            .map_err(|e| CliError::Other(e.to_string()))?;
+        desk.add_note(
+            "demo-pc",
+            "2026-12-08T10:05:00Z",
+            "Ana",
+            "Cambié la memoria RAM",
+        )
+        .map_err(|e| CliError::Other(e.to_string()))?;
+        save_desk(&desk, &desk_path)?;
+    }
+
+    println!(
+        "[OK] agenda: {} equipos, {} accesos directos",
+        desk.devices.len(),
+        desk.shortcuts().len()
+    );
+    let device = desk
+        .find("demo-pc")
+        .map_err(|e| CliError::Other(e.to_string()))?;
+    println!(
+        "[OK] {}: {} conexión(es), {} nota(s) en bitácora",
+        device.name,
+        device.connections.len(),
+        device.log.len()
+    );
+
+    let snapshot = system::snapshot();
+    println!("[OK] monitor: {}", system::summary(&snapshot));
+    println!(
+        "[OK] procesos visibles: {} (mayor consumo: {})",
+        snapshot.processes.len(),
+        snapshot
+            .processes
+            .first()
+            .map(|p| p.name.as_str())
+            .unwrap_or("ninguno")
+    );
+    Ok(())
+}
+
+fn cmd_contact_add(desk_path: PathBuf, id: String, name: String) -> Result<(), CliError> {
+    use aegis_support::Device;
+    let mut desk = load_desk(&desk_path)?;
+    desk.add(Device::new(id.clone(), name.clone()))
+        .map_err(|e| CliError::Other(e.to_string()))?;
+    save_desk(&desk, &desk_path)?;
+    println!("[OK] equipo añadido: {} ({})", name, id);
+    Ok(())
+}
+
+fn cmd_contacts(desk_path: PathBuf) -> Result<(), CliError> {
+    let desk = load_desk(&desk_path)?;
+    for device in &desk.devices {
+        println!(
+            "{}{} | {} | conexiones={} | notas={}",
+            if device.shortcut { "* " } else { "  " },
+            device.name,
+            device.device_id,
+            device.connections.len(),
+            device.log.len()
+        );
+    }
+    Ok(())
+}
+
+fn cmd_contact_note(desk_path: PathBuf, id: String, text: String) -> Result<(), CliError> {
+    let mut desk = load_desk(&desk_path)?;
+    desk.add_note(&id, "ahora", "técnico", text)
+        .map_err(|e| CliError::Other(e.to_string()))?;
+    save_desk(&desk, &desk_path)?;
+    println!("[OK] nota añadida a {}", id);
+    Ok(())
+}
+
+fn cmd_monitor() -> Result<(), CliError> {
+    use aegis_support::system;
+    let snapshot = system::snapshot();
+    println!("{}", system::summary(&snapshot));
+    for disk in &snapshot.disks {
+        println!(
+            "  disco {}: {}/{} MiB usados",
+            disk.name,
+            (disk.total_bytes - disk.available_bytes) / 1_048_576,
+            disk.total_bytes / 1_048_576
+        );
+    }
+    for process in snapshot.processes.iter().take(10) {
+        println!(
+            "  PID {:>7} | {:>8} KiB | {}",
+            process.pid,
+            process.memory_bytes / 1024,
+            process.name
+        );
+    }
+    Ok(())
+}
+
+fn cmd_kill_process(pid: u32) -> Result<(), CliError> {
+    aegis_support::system::terminate(pid).map_err(|e| CliError::Other(e.to_string()))?;
+    println!("[OK] proceso {} terminado", pid);
+    Ok(())
+}
+
+fn cmd_transfer(input: PathBuf, output: PathBuf) -> Result<(), CliError> {
+    let data = fs::read(&input)?;
+    let name = input
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "archivo.bin".into());
+    let chunks = chunk_file(&name, &data, 4096, 1)?;
+    let mut assembler = FileAssembler::new(1);
+    let mut received = None;
+    for chunk in &chunks {
+        if let Some(file) = assembler.push(chunk)? {
+            received = Some(file);
+        }
+    }
+    let file = received.ok_or_else(|| CliError::Other("no se completó la transferencia".into()))?;
+    fs::write(&output, &file.data)?;
+    assert_eq!(file.data, data);
+    println!(
+        "[OK] transferencia bidireccional: {} bytes en {} chunks -> {}",
+        data.len(),
+        chunks.len(),
+        output.display()
+    );
+    Ok(())
+}
+
 fn cmd_serve(listen: &str, cert: Option<PathBuf>, key: Option<PathBuf>) -> Result<(), CliError> {
     let addr: SocketAddr = listen
         .parse()
@@ -1137,7 +1337,28 @@ fn main() {
         Command::PartnersDemo => cmd_partners_demo(),
         Command::ComplianceDemo => cmd_compliance_demo(),
         Command::CloudDemo => cmd_cloud_demo(),
+        Command::SupportServer {
+            listen,
+            web,
+            cert,
+            key,
+        } => {
+            let web_addr = web.clone();
+            thread::spawn(move || {
+                if let Err(e) = aegis_web::serve(&web_addr) {
+                    eprintln!("web: {}", e);
+                }
+            });
+            cmd_serve(&listen, cert, key)
+        }
         Command::CommunityDemo => cmd_community_demo(),
+        Command::SupportDemo { desk } => cmd_support_demo(desk),
+        Command::ContactAdd { desk, id, name } => cmd_contact_add(desk, id, name),
+        Command::Contacts { desk } => cmd_contacts(desk),
+        Command::ContactNote { desk, id, text } => cmd_contact_note(desk, id, text),
+        Command::Monitor => cmd_monitor(),
+        Command::KillProcess { pid } => cmd_kill_process(pid),
+        Command::Transfer { input, output } => cmd_transfer(input, output),
         Command::WebServe { listen } => aegis_web::serve(&listen).map_err(CliError::from),
         Command::CertGen { dir, hostname } => (|| -> Result<(), CliError> {
             let (cert, key) = TlsServerConfig::write_dev_cert(&dir, &hostname)?;

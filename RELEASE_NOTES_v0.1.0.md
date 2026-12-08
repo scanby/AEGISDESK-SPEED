@@ -4,7 +4,7 @@
 
 ## Título del release
 
-**AEGISDESK SPEED v0.1.0 — Acceso remoto verificado, rápido y zero-trust**
+**AEGISDESK SPEED v0.1.0 — Plataforma de soporte técnico con instalador Cliente y Servidor**
 
 ## Descripción
 
@@ -34,6 +34,23 @@ Esta release incluye las cinco fases de desarrollo completas a nivel de código:
 - Smoke tests de relay TCP, relay TCP/TLS 1.3 y cliente web HTTP: OK.
 - `aegis doctor`: 11/11 controles de seguridad.
 - Fuzzing libFuzzer: 1.130.156 ejecuciones, 0 crashes.
+
+## Instaladores (descargar en esta release)
+
+| Instalador | Para quién | Qué instala |
+|---|---|---|
+| **`AegisDesk-Client-v0.1.0-windows-x86_64.zip`** | Equipos que dan o reciben soporte | Cliente 1 a 1 (sin historial) + herramientas de soporte |
+| **`AegisDesk-Server-v0.1.0-windows-x86_64.zip`** | Técnico / centro de soporte | Servidor que atiende varios clientes, agenda de equipos, accesos directos, historial y bitácora |
+
+Dentro de cada ZIP: `install-client.ps1` o `install-server.ps1`, `aegis.exe`, `aegis-ui.exe` y `PRODUCTO_SOPORTE.md`.
+
+## Novedades de soporte técnico
+
+- Agenda de equipos con nombre e ID, marcados como **acceso directo**.
+- **Historial de conexiones** por equipo y **bitácora/notas** de trabajos realizados.
+- **Monitores**: CPU, RAM, discos y procesos (con opción de terminar por PID).
+- **Transferencia de archivos en ambas direcciones**.
+- Modo `support-server` que queda esperando conexiones de varios clientes.
 
 ## Instalación y uso
 

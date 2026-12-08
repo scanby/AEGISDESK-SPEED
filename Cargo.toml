@@ -21,6 +21,7 @@ members = [
     "crates/aegis-compliance",
     "crates/aegis-cloud",
     "crates/aegis-community",
+    "crates/aegis-support",
     "crates/aegis-cli",
 ]
 
@@ -61,6 +62,11 @@ aegis-partners = { path = "crates/aegis-partners" }
 aegis-compliance = { path = "crates/aegis-compliance" }
 aegis-cloud = { path = "crates/aegis-cloud" }
 aegis-community = { path = "crates/aegis-community" }
+aegis-support = { path = "crates/aegis-support" }
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.35"
 eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts"] }
 egui = "0.31"
 aegis-session = { path = "crates/aegis-session" }
