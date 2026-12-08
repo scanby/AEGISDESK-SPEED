@@ -1,0 +1,35 @@
+[package]
+name = "aegis-cli"
+description = "Operator CLI: key generation, password hashing, relay server, doctor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "aegis"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+thiserror.workspace = true
+hex.workspace = true
+rand.workspace = true
+aegis-crypto.workspace = true
+aegis-credentials.workspace = true
+aegis-protocol.workspace = true
+aegis-relay.workspace = true
+aegis-tls.workspace = true
+aegis-session.workspace = true
+aegis-client.workspace = true
+aegis-audit.workspace = true
+aegis-recording.workspace = true
+aegis-identity.workspace = true
+aegis-web.workspace = true
+aegis-enterprise.workspace = true
+aegis-ai.workspace = true
+aegis-billing.workspace = true
+aegis-partners.workspace = true
+aegis-compliance.workspace = true
+aegis-cloud.workspace = true
+aegis-community.workspace = true

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AegisDesk — invitado WebRTC</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+  <main>
+    <h1>AegisDesk <small>cliente invitado · sin instalación</small></h1>
+
+    <section id="warning" class="banner">
+      <h2>⚠️ Aviso anti-fraude obligatorio</h2>
+      <p>Nunca concedas acceso a tu equipo a alguien que te ha llamado por teléfono sin que lo hayas solicitado. Un técnico legítimo jamás te pedirá que instales software por una llamada inesperada. Si tienes dudas, cuelga y contacta con la empresa por un canal oficial.</p>
+      <label><input type="checkbox" id="accept"> He leído y acepto este aviso</label>
+    </section>
+
+    <section class="card">
+      <label>Sala <input id="room" value="demo" maxlength="32"></label>
+      <label>Frase secreta <input id="secret" type="password" value="aegis-demo" maxlength="64"></label>
+      <div class="row">
+        <button id="connect" disabled>Conectar</button>
+        <button id="share" disabled>Compartir pantalla</button>
+      </div>
+      <p id="status">Desconectado</p>
+      <p class="hint">Tu identidad: <code id="peer"></code></p>
+    </section>
+
+    <section class="card">
+      <h2>Canal cifrado</h2>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div class="row">
+        <input id="message" placeholder="Mensaje cifrado…" maxlength="2048">
+        <button id="send" disabled>Enviar</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Pantalla remota</h2>
+      <img id="screen" alt="Sin imagen todavía">
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

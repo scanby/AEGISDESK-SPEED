@@ -1,0 +1,17 @@
+body { margin:0; background:#101418; color:#e8edf2; font:16px/1.5 system-ui,sans-serif; }
+main { max-width:820px; margin:0 auto; padding:24px; }
+h1 { font-size:1.8rem; margin-bottom:4px; }
+h1 small { font-size:.8rem; color:#8fa3b5; font-weight:400; }
+h2 { font-size:1.1rem; margin-top:0; }
+.banner { background:#3a2015; border:1px solid #b4512a; border-radius:8px; padding:16px; }
+.card { background:#182027; border:1px solid #2b3a47; border-radius:8px; padding:16px; margin-top:16px; }
+label { display:block; margin:8px 0; }
+input[type=text], input[type=password], input:not([type]) { background:#0d1115; color:#fff; border:1px solid #34465a; padding:8px; border-radius:4px; width:100%; box-sizing:border-box; }
+.row { display:flex; gap:8px; }
+button { background:#c94138; color:#fff; border:0; border-radius:4px; padding:9px 14px; cursor:pointer; }
+button:disabled { background:#4a5259; cursor:not-allowed; }
+.chat { height:180px; overflow:auto; background:#0d1115; border:1px solid #2b3a47; padding:8px; border-radius:4px; }
+.chat div { margin:4px 0; }
+.hint { color:#8fa3b5; font-size:.85rem; }
+code { color:#9fd3ff; }
+img#screen { width:100%; border:1px solid #2b3a47; border-radius:4px; display:none; }

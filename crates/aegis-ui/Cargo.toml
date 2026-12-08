@@ -1,0 +1,23 @@
+[package]
+name = "aegis-ui"
+description = "Desktop UI with mandatory anti-fraud banner and interactive JIT approval"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "aegis_ui"
+path = "src/lib.rs"
+
+[[bin]]
+name = "aegis-ui"
+path = "src/main.rs"
+
+[dependencies]
+eframe.workspace = true
+egui.workspace = true
+aegis-crypto.workspace = true
+aegis-session.workspace = true
+aegis-client.workspace = true
+aegis-identity.workspace = true

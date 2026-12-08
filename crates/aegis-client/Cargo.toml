@@ -1,0 +1,14 @@
+[package]
+name = "aegis-client"
+description = "Cross-platform capture/input backends, chunked file transfer, anti-fraud banner"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+aegis-crypto.workspace = true
+aegis-session.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+hex.workspace = true

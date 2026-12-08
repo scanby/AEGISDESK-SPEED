@@ -1,0 +1,11 @@
+[package]
+name = "aegis-web"
+description = "WebRTC guest client and HTTP signaling server (no install)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+aegis-crypto.workspace = true
+thiserror.workspace = true

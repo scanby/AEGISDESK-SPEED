@@ -1,0 +1,69 @@
+name: security-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Formato
+        run: cargo fmt --all -- --check
+
+      - name: Clippy (warnings como errores)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Tests
+        run: cargo test --workspace --all-targets
+
+      - name: Auditoría de dependencias
+        run: |
+          cargo install cargo-audit --locked
+          cargo audit
+
+      - name: SBOM (SPDX 2.3)
+        shell: bash
+        run: |
+          cargo install cargo-sbom --locked
+          cargo sbom --output-format spdx_json_2_3 > sbom.spdx.json
+
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - name: Fuzzing del parser (60 s)
+        run: |
+          cargo install cargo-fuzz --locked
+          cargo fuzz run decode_frame -- -max_total_time=60
+
+      - name: Subir artefactos de fallo
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-artifacts
+          path: fuzz/artifacts/
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar firma con Sigstore (cuando exista release)
+        run: |
+          echo "Fase 2: verificación obligatoria de firma en el actualizador"
+          echo "Fase 1: scripts/build-release.ps1 genera SBOM, SHA256SUMS y firma opcional"

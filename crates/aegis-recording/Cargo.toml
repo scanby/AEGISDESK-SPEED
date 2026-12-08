@@ -1,0 +1,13 @@
+[package]
+name = "aegis-recording"
+description = "Encrypted, hash-chained session recording"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+aegis-crypto.workspace = true
+sha2.workspace = true
+hex.workspace = true
+thiserror.workspace = true

@@ -1,0 +1,10 @@
+[package]
+name = "aegis-compliance"
+description = "Certification readiness tracker (SOC 2, ISO 27001, GDPR)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+thiserror.workspace = true

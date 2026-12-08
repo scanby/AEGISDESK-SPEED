@@ -1,0 +1,10 @@
+[package]
+name = "aegis-billing"
+description = "Transparent plans, usage metering and outcome-based pricing (Fase 5)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+thiserror.workspace = true

@@ -1,0 +1,15 @@
+[package]
+name = "aegis-session"
+description = "E2E session messages, granular policies, JIT elevation, file transfer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+aegis-crypto.workspace = true
+crc32fast.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+rand.workspace = true

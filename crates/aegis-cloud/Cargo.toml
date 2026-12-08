@@ -1,0 +1,10 @@
+[package]
+name = "aegis-cloud"
+description = "Multi-region deployment, data residency and SLA definitions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+thiserror.workspace = true

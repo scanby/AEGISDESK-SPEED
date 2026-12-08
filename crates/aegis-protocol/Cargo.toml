@@ -1,0 +1,15 @@
+[package]
+name = "aegis-protocol"
+description = "Strict, allocation-bounded wire protocol v0.1 for AegisDesk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+crc32fast.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+rand.workspace = true
+hex.workspace = true

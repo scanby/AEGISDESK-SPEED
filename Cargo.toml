@@ -1,0 +1,78 @@
+[workspace]
+resolver = "2"
+exclude = ["fuzz"]
+members = [
+    "crates/aegis-crypto",
+    "crates/aegis-protocol",
+    "crates/aegis-credentials",
+    "crates/aegis-relay",
+    "crates/aegis-tls",
+    "crates/aegis-session",
+    "crates/aegis-client",
+    "crates/aegis-audit",
+    "crates/aegis-recording",
+    "crates/aegis-identity",
+    "crates/aegis-web",
+    "crates/aegis-ui",
+    "crates/aegis-enterprise",
+    "crates/aegis-ai",
+    "crates/aegis-billing",
+    "crates/aegis-partners",
+    "crates/aegis-compliance",
+    "crates/aegis-cloud",
+    "crates/aegis-community",
+    "crates/aegis-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+authors = ["AegisDesk contributors"]
+repository = "https://github.com/example/aegisdesk"
+rust-version = "1.75"
+
+[workspace.dependencies]
+argon2 = "0.5"
+rand = "0.8"
+x25519-dalek = { version = "3", features = ["static_secrets"] }
+chacha20poly1305 = "0.10"
+sha2 = "0.10"
+crc32fast = "1"
+thiserror = "2"
+hex = "0.4"
+zeroize = "1"
+clap = { version = "4", features = ["derive"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+rustls-pemfile = "2"
+rcgen = "0.13"
+ed25519-dalek = "2"
+
+aegis-tls = { path = "crates/aegis-tls" }
+aegis-audit = { path = "crates/aegis-audit" }
+aegis-recording = { path = "crates/aegis-recording" }
+aegis-identity = { path = "crates/aegis-identity" }
+aegis-web = { path = "crates/aegis-web" }
+aegis-ui = { path = "crates/aegis-ui" }
+aegis-enterprise = { path = "crates/aegis-enterprise" }
+aegis-ai = { path = "crates/aegis-ai" }
+aegis-billing = { path = "crates/aegis-billing" }
+aegis-partners = { path = "crates/aegis-partners" }
+aegis-compliance = { path = "crates/aegis-compliance" }
+aegis-cloud = { path = "crates/aegis-cloud" }
+aegis-community = { path = "crates/aegis-community" }
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts"] }
+egui = "0.31"
+aegis-session = { path = "crates/aegis-session" }
+aegis-client = { path = "crates/aegis-client" }
+
+aegis-crypto = { path = "crates/aegis-crypto" }
+aegis-protocol = { path = "crates/aegis-protocol" }
+aegis-credentials = { path = "crates/aegis-credentials" }
+aegis-relay = { path = "crates/aegis-relay" }
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
+panic = "abort"

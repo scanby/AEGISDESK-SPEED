@@ -1,0 +1,12 @@
+[package]
+name = "aegis-relay"
+description = "Open-source rendezvous and relay server (E2E payload passthrough)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+aegis-crypto.workspace = true
+aegis-protocol.workspace = true
+thiserror.workspace = true

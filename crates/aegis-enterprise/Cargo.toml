@@ -1,0 +1,12 @@
+[package]
+name = "aegis-enterprise"
+description = "Posture checks, RBAC, OIDC claims and SIEM export (Fase 3)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+aegis-audit.workspace = true
+aegis-session.workspace = true
+thiserror.workspace = true
